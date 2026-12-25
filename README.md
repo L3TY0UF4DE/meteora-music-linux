@@ -1,13 +1,18 @@
 # Meteora Music for Linux
 
-A lightweight Linux port of Meteora Music, built with **Python 3 + PySide6 (Qt Quick)**
-for older machines. The first test build targets a Core 2 Duo / 2 GB RAM Arch laptop.
+> **Early beta — work in progress. This port needs a lot of work.**
+> It is an incomplete, rough Linux port of Meteora Music for testing and feedback —
+> not a finished app. Features are missing, rough edges are expected, and the code,
+> UI and file layout may change without notice.
 
-## What works in this test build
+A lightweight Linux port of Meteora Music, built with **Python 3 + PySide6 (Qt Quick)**.
 
-- Jellyfin sign-in (saved session), music-library switcher
-- Home with greeting, recently added albums and library shortcuts
+## What works in this early beta
+
+- Jellyfin sign-in (saved session), music-library picker
+- Home with greeting, waveform hero, recently added album grid
 - Albums, Artists, progressive Songs loading, and combined Search
+- macOS-inspired sidebar and top bar, rounded artwork masks (MultiEffect)
 - Album and artist detail pages
 - Queue actions: Play Next, Play After Current Album, Add to Queue, with confirmation toast
 - Player bar and a full-window Now Playing screen
@@ -18,8 +23,20 @@ for older machines. The first test build targets a Core 2 Duo / 2 GB RAM Arch la
 - Audio-quality card built from Jellyfin stream facts (codec, bit depth, sample rate, channels, bitrate)
 - Launch animation and bundled startup chime
 
-Still to come: settings, downloads/offline, keyboard shortcuts, release packaging. The
-read-only playback report endpoints exist in `meteora/api.py` but the UI does not send them yet.
+## Known gaps — this beta needs a lot of work
+
+- **Downloads is only a placeholder page.** Offline support is not implemented.
+- There is no settings/preferences screen.
+- Keyboard shortcuts and accessibility polish are incomplete.
+- Packaging is manual: no `.deb` / `.rpm` / Flatpak / AppImage, desktop entry or installer yet.
+- Jellyfin playback start/progress/stop reporting exists in `meteora/api.py` but the UI does not send it yet.
+- Only a narrow Linux setup has been tried so far (an Ubuntu ARM VM, plus offscreen smoke checks).
+  Other distros, display servers and audio setups are untested. On Ubuntu ARM audio required a
+  WirePlumber drop-in that disables ACP for the Virtio ALSA card.
+- Several macOS features are absent (Download button, real offline section, platform integrations),
+  and visual parity is still being refined.
+- A 2006 Core 2 Duo / 2 GB test attempt was too slow to be practical. Treat that hardware as
+  unsupported for now; it likely needs a separate Lite edition.
 
 ## Requirements
 
