@@ -23,13 +23,11 @@ Item {
             color: "#50FFFFFF"
             font.pixelSize: Math.round(Math.max(28, width * 0.18))
         }
-        Image {
+        RoundedImage {
             id: cover
             anchors.fill: parent
+            radius: 16
             source: root.album && root.album.artworkId ? app.imageUrl(root.album.artworkId, Math.min(700, Math.round(root.width * 2.2))) : ""
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: true
         }
         Rectangle {
             visible: root.album && root.album.productionYear

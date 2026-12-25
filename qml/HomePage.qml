@@ -18,29 +18,22 @@ Item {
         visible: !page.waiting && !page.failed
         clip: true
         contentWidth: page.width
-        contentHeight: Math.max(page.height, homeColumn.height + 96)
+        contentHeight: Math.max(page.height, homeColumn.height + 48)
 
         Item {
             width: page.width
-            height: homeColumn.height + 96
+            height: homeColumn.height + 48
 
             Column {
                 id: homeColumn
                 x: 28
-                y: 24
+                y: 12
                 width: page.width - 56
                 spacing: 20
 
-                Text {
-                    text: "Home"
-                    color: "white"
-                    font.pixelSize: 30
-                    font.weight: Font.Bold
-                }
-
                 Rectangle {
                     width: homeColumn.width
-                    height: 148
+                    height: 152
                     radius: 24
                     clip: true
                     gradient: Gradient {
@@ -57,6 +50,24 @@ Item {
                         anchors.topMargin: -80
                         width: 310; height: 310; radius: 155
                         color: "#14CAA3FF"
+                    }
+
+                    Row {
+                        anchors.right: parent.right
+                        anchors.rightMargin: 42
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 9
+                        opacity: 0.8
+                        Repeater {
+                            model: [0.24, 0.36, 0.22, 0.48, 0.70, 0.92, 0.66, 0.42, 0.56, 0.80, 0.62, 0.38, 0.28, 0.18]
+                            delegate: Rectangle {
+                                width: 11
+                                height: 132 * modelData
+                                radius: 6
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: index % 3 === 1 ? "#26CAA3FF" : "#1DFFFFFF"
+                            }
+                        }
                     }
 
                     Column {
@@ -86,7 +97,7 @@ Item {
                                 Text {
                                     id: serverPill
                                     anchors.centerIn: parent
-                                    text: "▣  " + (app.state.serverName || "Jellyfin")
+                                    text: "▤  " + (app.state.serverName || "Jellyfin")
                                     color: "white"; font.pixelSize: 12; font.weight: Font.DemiBold
                                 }
                             }
@@ -123,89 +134,29 @@ Item {
                     }
                 }
 
-                ListView {
-                    id: recentList
+                GridView {
+                    id: recentGrid
                     width: homeColumn.width
-                    height: 242
-                    orientation: ListView.Horizontal
-                    spacing: 16
+                    height: cellHeight * Math.ceil(app.state.recentAlbumsCount / Math.max(1, columns))
+                    visible: app.state.recentAlbumsCount > 0
                     clip: true
-                    boundsBehavior: Flickable.StopAtBounds
+                    interactive: false
+                    cacheBuffer: 400
+
+                    property int columns: Math.max(2, Math.min(5, Math.floor((width + 16) / 172)))
+                    cellWidth: width / columns
+                    cellHeight: cellWidth + 72
                     model: app.recentAlbums
+
                     delegate: Item {
-                        width: 170
-                        height: 242
+                        width: recentGrid.cellWidth
+                        height: recentGrid.cellHeight
                         AlbumCard {
-                            width: 170
+                            width: parent.width - 16
+                            anchors.horizontalCenter: parent.horizontalCenter
                             album: modelData
                             onActivated: app.openAlbum(modelData.id)
                             onQueueRequested: queuePopup.openFor("album", modelData.id, modelData.name)
-                        }
-                    }
-                }
-
-                Text {
-                    text: "Browse Your Library"
-                    color: "white"
-                    font.pixelSize: 23
-                    font.weight: Font.Bold
-                }
-
-                Flow {
-                    width: homeColumn.width
-                    spacing: 14
-
-                    Repeater {
-                        model: [
-                            { "label": "Albums", "info": "The full collection", "key": "albums", "glyph": "▤" },
-                            { "label": "Artists", "info": "Every artist", "key": "artists", "glyph": "♙" },
-                            { "label": "Songs", "info": "All tracks", "key": "songs", "glyph": "♫" },
-                            { "label": "Search", "info": "Find anything", "key": "search", "glyph": "⌕" }
-                        ]
-                        delegate: Rectangle {
-                            width: (homeColumn.width - 14) / 2
-                            height: 72
-                            radius: 16
-                            color: tileMouse.containsMouse ? "#19FFFFFF" : "#10FFFFFF"
-                            border.color: "#17FFFFFF"
-                            border.width: 1
-                            property string countText: {
-                                if (modelData.key === "albums") return app.state.albumsCount + " albums"
-                                if (modelData.key === "artists") return app.state.artistsCount + " artists"
-                                if (modelData.key === "songs") return Math.max(app.state.songsTotal, app.state.songsCount) + " songs"
-                                return "Artists, albums, songs"
-                            }
-                            Row {
-                                anchors.fill: parent
-                                anchors.leftMargin: 14
-                                anchors.rightMargin: 14
-                                spacing: 13
-                                Rectangle {
-                                    width: 42; height: 42; radius: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: "#2CA361FC"
-                                    Text {
-                                        anchors.centerIn: parent
-                                        text: modelData.glyph
-                                        color: Theme.accentBright
-                                        font.pixelSize: 21
-                                    }
-                                }
-                                Column {
-                                    width: parent.width - 55
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 2
-                                    Text { text: modelData.label; color: "white"; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                    Text { text: countText; color: Theme.textSecondary; font.pixelSize: 12 }
-                                }
-                            }
-                            MouseArea {
-                                id: tileMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: app.go(modelData.key)
-                            }
                         }
                     }
                 }

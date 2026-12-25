@@ -60,12 +60,10 @@ Item {
                 color: "#50FFFFFF"
                 font.pixelSize: 16
             }
-            Image {
+            RoundedImage {
                 anchors.fill: parent
+                radius: 8
                 source: root.song && root.song.artworkId ? app.imageUrl(root.song.artworkId, 160) : ""
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                cache: true
             }
         }
 

@@ -20,12 +20,10 @@ Item {
             color: "#50FFFFFF"
             font.pixelSize: Math.round(Math.max(22, width * 0.22))
         }
-        Image {
+        RoundedImage {
             anchors.fill: parent
+            radius: 20
             source: root.artist && root.artist.artworkId ? app.imageUrl(root.artist.artworkId, Math.min(500, Math.round(root.width * 2.0))) : ""
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: true
         }
     }
     Text {

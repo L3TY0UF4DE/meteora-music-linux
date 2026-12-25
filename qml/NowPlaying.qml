@@ -70,30 +70,14 @@ Item {
             font.letterSpacing: 1.6
         }
 
-        Rectangle {
+        CircleButton {
             anchors.right: parent.right
             anchors.rightMargin: 22
             anchors.verticalCenter: parent.verticalCenter
-            width: fullText.implicitWidth + 28
-            height: 32
-            radius: 16
-            color: fullArea.containsMouse ? "#30FFFFFF" : "#16FFFFFF"
-            border.color: "#24FFFFFF"; border.width: 1
-            Text {
-                id: fullText
-                anchors.centerIn: parent
-                text: root.fullScreen ? "Exit Full Screen" : "Full Screen"
-                color: "white"
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
-            }
-            MouseArea {
-                id: fullArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.toggleFullscreen()
-            }
+            diameter: 34
+            glyph: root.fullScreen ? "⤡" : "⤢"
+            tooltip: root.fullScreen ? "Exit full screen" : "Full screen"
+            onClicked: root.toggleFullscreen()
         }
     }
 
@@ -125,12 +109,10 @@ Item {
                 clip: true
                 color: "#211A36"
                 Text { anchors.centerIn: parent; text: "♫"; color: "#50FFFFFF"; font.pixelSize: Math.round(Math.max(36, width * 0.18)) }
-                Image {
+                RoundedImage {
                     anchors.fill: parent
+                    radius: 20
                     source: root.track ? app.imageUrl(root.track.artworkId, 900) : ""
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                    cache: true
                 }
                 Rectangle {
                     anchors.fill: parent; radius: parent.radius; color: "transparent"
@@ -234,12 +216,10 @@ Item {
                         clip: true
                         color: "#211A36"
                         Text { anchors.centerIn: parent; text: "♫"; color: "#50FFFFFF"; font.pixelSize: 36 }
-                        Image {
+                        RoundedImage {
                             anchors.fill: parent
+                            radius: 18
                             source: root.track ? app.imageUrl(root.track.artworkId, 700) : ""
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            cache: true
                         }
                     }
                     Text {
@@ -306,7 +286,7 @@ Item {
                             Text {
                                 anchors.right: parent.right; anchors.rightMargin: 20
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: app.upNext.length + " tracks"
+                                text: app.upNext.length + " up next"
                                 color: Theme.textTertiary; font.pixelSize: 12; font.weight: Font.Medium
                             }
                             Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1; color: Theme.hairline }
@@ -355,12 +335,10 @@ Item {
                                         radius: 7
                                         color: "#211A36"
                                         clip: true
-                                        Image {
+                                        RoundedImage {
                                             anchors.fill: parent
+                                            radius: 7
                                             source: app.imageUrl(modelData.artworkId, 140)
-                                            fillMode: Image.PreserveAspectCrop
-                                            asynchronous: true
-                                            cache: true
                                         }
                                     }
                                     Column {
@@ -431,52 +409,22 @@ Item {
         anchors.bottom: parent.bottom
         anchors.rightMargin: 26
         anchors.bottomMargin: 22
-        spacing: 8
+        spacing: 9
         z: 20
 
-        Rectangle {
-            width: lyricsLabel.implicitWidth + 26
-            height: 34; radius: 17
-            color: root.panel === "lyrics" ? "#4DA361FC" : (lyricsArea.containsMouse ? "#30FFFFFF" : "#16FFFFFF")
-            border.color: root.panel === "lyrics" ? "#66CAA3FF" : "#24FFFFFF"
-            border.width: 1
-            Text {
-                id: lyricsLabel
-                anchors.centerIn: parent
-                text: "Lyrics"
-                color: "white"
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
-            }
-            MouseArea {
-                id: lyricsArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: app.togglePanel("lyrics")
-            }
+        CircleButton {
+            diameter: 36
+            glyph: "❝"
+            tooltip: "Lyrics"
+            active: root.panel === "lyrics"
+            onClicked: app.togglePanel("lyrics")
         }
-        Rectangle {
-            width: queueLabel.implicitWidth + 26
-            height: 34; radius: 17
-            color: root.panel === "queue" ? "#4DA361FC" : (queueArea.containsMouse ? "#30FFFFFF" : "#16FFFFFF")
-            border.color: root.panel === "queue" ? "#66CAA3FF" : "#24FFFFFF"
-            border.width: 1
-            Text {
-                id: queueLabel
-                anchors.centerIn: parent
-                text: "Up Next"
-                color: "white"
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
-            }
-            MouseArea {
-                id: queueArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: app.togglePanel("queue")
-            }
+        CircleButton {
+            diameter: 36
+            glyph: "☰"
+            tooltip: "Up Next"
+            active: root.panel === "queue"
+            onClicked: app.togglePanel("queue")
         }
     }
 

@@ -25,6 +25,7 @@ ApplicationWindow {
         if (page === "search") return "SearchPage.qml"
         if (page === "album") return "AlbumPage.qml"
         if (page === "artist") return "ArtistPage.qml"
+        if (page === "downloads") return "DownloadsPage.qml"
         return "HomePage.qml"
     }
 
@@ -43,11 +44,18 @@ ApplicationWindow {
             width: 224
         }
 
+        TopBar {
+            id: topBar
+            anchors.left: sidebar.right
+            anchors.right: parent.right
+            anchors.top: parent.top
+        }
+
         Loader {
             id: pageLoader
             anchors.left: sidebar.right
             anchors.right: parent.right
-            anchors.top: parent.top
+            anchors.top: topBar.bottom
             anchors.bottom: playerBar.top
             active: app.state.loggedIn
             source: app.state.loggedIn ? window.sourceForPage(app.state.page) : ""
@@ -58,7 +66,7 @@ ApplicationWindow {
             anchors.left: sidebar.right
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            height: app.player.current ? 70 : 0
+            height: 70
         }
     }
 

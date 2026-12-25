@@ -20,41 +20,16 @@ Item {
         return total
     }
 
-    Rectangle {
-        id: backButton
-        x: 24; y: 20
-        width: backText.implicitWidth + 24
-        height: 34
-        radius: 17
-        color: backArea.containsMouse ? "#24FFFFFF" : "#12FFFFFF"
-        border.color: "#1EFFFFFF"; border.width: 1
-        Text {
-            id: backText
-            anchors.centerIn: parent
-            text: "‹  Back"
-            color: Theme.textSecondary
-            font.pixelSize: 14
-            font.weight: Font.Medium
-        }
-        MouseArea {
-            id: backArea
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: app.back()
-        }
-    }
-
     ScrollView {
         id: scroll
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: backButton.bottom
+        anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.topMargin: 10
+        anchors.topMargin: 4
         clip: true
         contentWidth: page.width
-        contentHeight: Math.max(page.height - 72, albumColumn.height + 40)
+        contentHeight: Math.max(page.height, albumColumn.height + 40)
 
         Item {
             width: page.width
@@ -76,12 +51,10 @@ Item {
                         clip: true
                         color: "#211A36"
                         Text { anchors.centerIn: parent; text: "♫"; color: "#50FFFFFF"; font.pixelSize: 50 }
-                        Image {
+                        RoundedImage {
                             anchors.fill: parent
+                            radius: 18
                             source: page.album && page.album.artworkId ? app.imageUrl(page.album.artworkId, 600) : ""
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            cache: true
                         }
                     }
                     Column {
@@ -147,9 +120,13 @@ Item {
 
                 Item {
                     width: parent.width
-                    height: 30
+                    height: 28
                     Text { text: "Tracks"; color: "white"; font.pixelSize: 21; font.weight: Font.Bold }
-                    Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: app.state.albumTracksCount + " tracks"; color: Theme.textTertiary; font.pixelSize: 12 }
+                    Text {
+                        anchors.left: parent.left; anchors.leftMargin: 76; anchors.verticalCenter: parent.verticalCenter
+                        text: app.state.albumTracksCount
+                        color: Theme.textTertiary; font.pixelSize: 13; font.weight: Font.Medium
+                    }
                 }
 
                 Text {
@@ -176,6 +153,13 @@ Item {
                     visible: !app.state.albumTracksLoading && !app.state.albumTracksError && app.state.albumTracksCount > 0
                     width: parent.width
                     spacing: 0
+                    Item {
+                        width: parent.width
+                        height: 26
+                        Text { x: 94; anchors.verticalCenter: parent.verticalCenter; text: "TITLE"; color: Theme.textTertiary; font.pixelSize: 9; font.weight: Font.DemiBold; font.letterSpacing: 1.1 }
+                        Text { anchors.right: parent.right; anchors.rightMargin: 49; anchors.verticalCenter: parent.verticalCenter; text: "TIME"; color: Theme.textTertiary; font.pixelSize: 9; font.weight: Font.DemiBold; font.letterSpacing: 1.1 }
+                        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1; color: Theme.hairline }
+                    }
                     Repeater {
                         model: app.albumTracks
                         delegate: SongRow {

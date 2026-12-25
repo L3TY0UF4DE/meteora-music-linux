@@ -79,6 +79,10 @@ METEORA_SERVER=https://your-server METEORA_USER=you METEORA_PASS=secret \
 
 ## Design notes
 
+- The visual language follows the macOS app: app-mark sidebar with Library/Offline sections, a compact top bar with live search, and a round Now Playing shortcut.
+- Album artwork, artist art, track thumbnails and the Now Playing cover use a `MultiEffect` alpha mask for proper rounded corners (Qt Quick's `clip` is only rectangular).
+- Home uses a waveform-accented greeting hero and a responsive Recently Added grid.
+- The bottom player bar is always present, showing a “Nothing Playing” state like macOS when the queue is empty.
 - **Songs** are loaded one page at a time, sorted by title. Only the lightweight page
   is fetched first; audio-quality details are fetched for the current track on demand.
 - **Album tracks** and search results already include media details, so their quality

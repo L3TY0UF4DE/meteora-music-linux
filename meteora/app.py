@@ -647,7 +647,7 @@ class AppBridge(QObject):
 
     @Slot(str)
     def go(self, page: str) -> None:
-        if page not in ("home", "albums", "artists", "songs", "search"):
+        if page not in ("home", "albums", "artists", "songs", "search", "downloads"):
             return
         self._state["page"] = page
         if page == "songs" and not self._state.get("songsLoaded") and not self._state.get("songsLoading"):
@@ -702,7 +702,7 @@ class AppBridge(QObject):
         if not album:
             return
         page = self._state.get("page")
-        if page in ("home", "albums", "artists", "songs", "search", "artist"):
+        if page in ("home", "albums", "artists", "songs", "search", "artist", "downloads"):
             self._detail_back = page
         else:
             self._detail_back = "albums"
@@ -1141,6 +1141,7 @@ class AppBridge(QObject):
     # ------------------------------------------------------------------
     # Toasts
 
+    @Slot(str)
     def showToast(self, message: str) -> None:
         if not message:
             return

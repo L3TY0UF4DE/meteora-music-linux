@@ -14,20 +14,14 @@ Item {
 
     Item {
         id: header
-        x: 28; y: 24
+        x: 28; y: 10
         width: page.width - 56
-        height: 76
+        height: 26
         Text {
-            text: "Albums"
-            color: "white"
-            font.pixelSize: 30
-            font.weight: Font.Bold
-        }
-        Text {
-            y: 40
-            text: app.state.albumsCount + (app.state.albumsCount === 1 ? " album in your collection" : " albums in your collection")
+            anchors.verticalCenter: parent.verticalCenter
+            text: app.state.albumsCount + (app.state.albumsCount === 1 ? " album" : " albums")
             color: Theme.textSecondary
-            font.pixelSize: 14
+            font.pixelSize: 13
             font.weight: Font.Medium
         }
     }
@@ -40,7 +34,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.leftMargin: 20
         anchors.rightMargin: 20
-        anchors.topMargin: 6
+        anchors.topMargin: 8
         anchors.bottomMargin: 8
         clip: true
         visible: app.state.albumsCount > 0

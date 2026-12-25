@@ -14,18 +14,17 @@ Item {
 
     Item {
         id: header
-        x: 28; y: 24
+        x: 28; y: 10
         width: page.width - 56
-        height: 76
-        Text { text: "Songs"; color: "white"; font.pixelSize: 30; font.weight: Font.Bold }
+        height: 26
         Text {
-            y: 40
+            anchors.verticalCenter: parent.verticalCenter
             text: {
                 if (app.state.songsLoaded) return app.state.songsCount + " songs · sorted by title"
                 if (app.state.songsCount > 0) return app.state.songsCount + " of " + app.state.songsTotal + " songs loaded…"
                 return "Loading your songs…"
             }
-            color: Theme.textSecondary; font.pixelSize: 14; font.weight: Font.Medium
+            color: Theme.textSecondary; font.pixelSize: 13; font.weight: Font.Medium
         }
     }
 
@@ -34,7 +33,7 @@ Item {
         anchors.left: parent.left; anchors.right: parent.right
         anchors.top: header.bottom; anchors.bottom: parent.bottom
         anchors.leftMargin: 14; anchors.rightMargin: 14
-        anchors.topMargin: 4; anchors.bottomMargin: 4
+        anchors.topMargin: 6; anchors.bottomMargin: 4
         clip: true
         visible: app.state.songsCount > 0
         cacheBuffer: 900

@@ -11,26 +11,14 @@ Item {
 
     property var artist: app.state.artist || ({})
 
-    Rectangle {
-        id: backButton
-        x: 24; y: 20
-        width: backText.implicitWidth + 24
-        height: 34
-        radius: 17
-        color: backArea.containsMouse ? "#24FFFFFF" : "#12FFFFFF"
-        border.color: "#1EFFFFFF"; border.width: 1
-        Text { id: backText; anchors.centerIn: parent; text: "‹  Back"; color: Theme.textSecondary; font.pixelSize: 14; font.weight: Font.Medium }
-        MouseArea { id: backArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: app.back() }
-    }
-
     ScrollView {
         id: scroll
         anchors.left: parent.left; anchors.right: parent.right
-        anchors.top: backButton.bottom; anchors.bottom: parent.bottom
-        anchors.topMargin: 10
+        anchors.top: parent.top; anchors.bottom: parent.bottom
+        anchors.topMargin: 4
         clip: true
         contentWidth: page.width
-        contentHeight: Math.max(page.height - 72, artistColumn.height + 40)
+        contentHeight: Math.max(page.height, artistColumn.height + 40)
 
         Item {
             width: page.width
